@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> The Howard-Ross Kids 🐾</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #fafafa;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  background: white;
+}
+
+.profile-pic {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.grid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 70%;
+}
+
+.caption {
+  color: white;
+  margin-top: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="PASTE_ABBY_LINK_HERE" class="profile-pic">
+  <div>
+    <h1>@thehowardrosskids 🐾</h1>
+    <p>Abby & Stevie living their best lives</p>
+  </div>
+</div>
+
+<div class="grid">
+  <img src="PASTE_ABBY_LINK_HERE" onclick="openModal(this, 'Abby – I’m from Pennsylvania 🏡')">
+  <img src="PASTE_STEVIE_LINK_HERE" onclick="openModal(this, 'Stevie – I love springs 🌸')">
+  <img src="PASTE_ABBY_LINK_HERE" onclick="openModal(this, 'Abby chilling 😌')">
+  <img src="PASTE_STEVIE_LINK_HERE" onclick="openModal(this, 'Stevie judging 👀')">
+</div>
+
+<div class="modal" id="modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <img id="modal-img">
+  <div class="caption" id="caption"></div>
+</div>
+
+<script>
+function openModal(img, text) {
+  document.getElementById("modal").style.display = "flex";
+  document.getElementById("modal-img").src = img.src;
+  document.getElementById("caption").innerText = text;
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
